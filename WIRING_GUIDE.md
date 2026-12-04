@@ -33,20 +33,6 @@ Use 4 female-to-female Dupont wires from the ST-Link V2 10-pin header (match the
 
 ## 3. `XJX-135` (`MT6816`) Encoder ↔ ESC PCB
 
-### Option A — SPI Mode (Default in Firmware: `ESC_ENCODER_MODE = ENCODER_MODE_SPI`)
-Connect **6 wires** from `JP2` on the `XJX-135` board to `SPI1` and `MT6816_Encoder1` on the ESC PCB:
-
-| `XJX-135` (`JP2`) | Your Wire Color | → | ESC PCB Header Pin | STM32 Pin |
-| :--- | :--- | :---: | :--- | :--- |
-| `CSN` | **White** | → | `SPI1` **`CSN`** (Pin 1) | `PB10` |
-| `SCK` | **Grey** | → | `SPI1` **`SCLK`** (Pin 2) | `PB13` (`SPI2_SCK`) |
-| `MISO` | **Purple** | → | `SPI1` **`SDO`** (Pin 3) | `PB14` (`SPI2_MISO`) |
-| `MOSI` | **Blue** | → | `SPI1` **`SDI`** (Pin 4) | `PB15` (`SPI2_MOSI`) |
-| `GND` | **Green** | → | `MT6816_Encoder1` **`GND`** (Pin 1) | `GND` |
-| `VDD` | **Orange** | → | `MT6816_Encoder1` **`3.3V`** (Pin 5) | `+3.3V` |
-| `HVPP` | **Yellow** | — | **Leave unconnected** | — |
-
-### Option B — ABZ Mode (Only if switching `ESC_ENCODER_MODE` to `ENCODER_MODE_ABZ`)
 Connect `MT6816_Encoder1` (5-pin header):
 - Pin 1 **`GND`** ← `JP2` `GND` (**Green**)
 - Pin 2 **`OUTA`** (`PB5`) ← `JP1` `A` (**Red**)
